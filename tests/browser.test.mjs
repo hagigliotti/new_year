@@ -163,6 +163,8 @@ await test('la política de privacidad carga y borra los datos del navegador', a
 });
 
 await test('cada clic en "Programar en X" abre una ventana nueva', async ({ page, context }) => {
+  // Sin este permiso, el Chromium de GitHub Actions rechaza la copia al portapapeles
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: new URL(BASE).origin });
   await context.route(/twitter\.com|x\.com/, r => r.fulfill({ status: 200, contentType: 'text/html', body: 'ok' }));
   await page.addInitScript(() => {
     localStorage.setItem('cfg_showTweets', '1');
@@ -181,6 +183,9 @@ await test('cada clic en "Programar en X" abre una ventana nueva', async ({ page
   }
   await page.waitForTimeout(300);
   const opens = await page.evaluate(() => window.__opens);
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  const expected = await page.$eval('a.tweet-btn[data-x-window]', a => decodeURIComponent(a.dataset.text || ''));
+  assert(!expected || copied === expected, 'el texto no quedó copiado');
   assert(context.pages().length === 3, `se esperaban 2 ventanas nuevas, hay ${context.pages().length - 1}`);
   assert(opens.length === 2, 'no se usó window.open en cada clic');
   assert(opens.every(o => o.target === '_blank' && /popup/.test(o.features) && /noopener/.test(o.features) && /noreferrer/.test(o.features)), 'no pide una ventana aparte y aislada');

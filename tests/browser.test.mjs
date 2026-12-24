@@ -162,6 +162,30 @@ await test('la política de privacidad carga y borra los datos del navegador', a
   assert(left[1] === 'no tocar', 'borró datos de otro proyecto');
 });
 
+await test('cada clic en "Programar en X" abre una ventana nueva', async ({ page, context }) => {
+  await context.route(/twitter\.com|x\.com/, r => r.fulfill({ status: 200, contentType: 'text/html', body: 'ok' }));
+  await page.addInitScript(() => {
+    localStorage.setItem('cfg_showTweets', '1');
+    const open = window.open.bind(window);
+    window.__opens = [];
+    window.open = (url, target, features) => { window.__opens.push({ url, target, features }); return open(url, target, features); };
+  });
+  await page.goto(BASE);
+  await page.waitForSelector('a.tweet-btn[data-x-window]', { state: 'attached' });
+  const labels = await page.$$eval('a.tweet-btn', as => as.filter(a => a.textContent.includes('Programar en X') && !a.hasAttribute('data-x-window')).length);
+  assert(labels === 0, `${labels} botones "Programar en X" sin ventana nueva`);
+  for (let i = 0; i < 2; i++) {
+    const popup = context.waitForEvent('page');
+    await page.$eval('a.tweet-btn[data-x-window]', a => a.click());
+    await popup;
+  }
+  await page.waitForTimeout(300);
+  const opens = await page.evaluate(() => window.__opens);
+  assert(context.pages().length === 3, `se esperaban 2 ventanas nuevas, hay ${context.pages().length - 1}`);
+  assert(opens.length === 2, 'no se usó window.open en cada clic');
+  assert(opens.every(o => o.target === '_blank' && /popup/.test(o.features) && /noopener/.test(o.features) && /noreferrer/.test(o.features)), 'no pide una ventana aparte y aislada');
+});
+
 await browser.close();
 server.close();
 

@@ -1248,7 +1248,7 @@ function tweetCardHtml(text, opts = {}){
         <div class="tweet-meta">
           <span class="char-count ${len > 280 ? 'warn' : ''}">${len}/280 caracteres</span>
         </div>
-        <a class="tweet-btn" href="${twitterIntentUrl(text)}" target="_blank" rel="noopener noreferrer" ${at ? `data-at="${at}" data-place="${escapeHtml(place)}" data-ptime="${ptime}" data-text="${encodeURIComponent(text)}"` : ''}>🐦 ${at ? 'Programar en X' : 'Tuitear'}</a>
+        <a class="tweet-btn" href="${twitterIntentUrl(text)}" target="_blank" rel="noopener noreferrer" ${at ? `data-at="${at}" data-place="${escapeHtml(place)}" data-ptime="${ptime}" data-text="${encodeURIComponent(text)}"` : ''} ${at ? 'data-x-window' : ''}>🐦 ${at ? 'Programar en X' : 'Tuitear'}</a>
         <a class="tweet-btn" href="${whatsappUrl(text)}" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
         <button class="copy-btn" data-text="${encodeURIComponent(text)}">${copyLabel}${total > 1 ? ` ${part}/${total}` : ''}</button>
       </div>
@@ -1857,12 +1857,18 @@ document.addEventListener('click', (e) => {
     }
     return;
   }
+  // "Programar en X" abre una ventana aparte en cada clic (no una pestaña).
+  // Con Ctrl/Cmd/Shift se respeta lo que hace el navegador con el enlace.
+  const xLink = e.target.closest('.tweet-btn[data-x-window]');
+  const newWindow = xLink && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey);
+  if (newWindow) e.preventDefault();
   const sched = e.target.closest('.tweet-btn[data-at]');
   if (sched){
     try { navigator.clipboard.writeText(decodeURIComponent(sched.dataset.text)); } catch (_){ /* sin portapapeles */ }
     showScheduleToast(+sched.dataset.at, sched.dataset.place, sched.dataset.ptime || '00:00');
-    return; // el enlace se abre igual (target=_blank)
   }
+  if (newWindow) window.open(xLink.href, '_blank', 'popup,width=600,height=700,noopener,noreferrer');
+  if (sched || xLink) return;
   const btn = e.target.closest('.copy-btn');
   if(btn){
     const text = decodeURIComponent(btn.dataset.text);
@@ -1909,7 +1915,7 @@ function whatsappUrl(text){
 function shareButtons(text, copyLabel, at, place){
   if (!text) return '';
   return `
-          <a class="tweet-btn" href="${twitterIntentUrl(text)}" target="_blank" rel="noopener noreferrer" ${at ? `data-at="${at}" data-place="${escapeHtml(place || '')}" data-text="${encodeURIComponent(text)}"` : ''}>🐦 Programar en X</a>
+          <a class="tweet-btn" href="${twitterIntentUrl(text)}" target="_blank" rel="noopener noreferrer" ${at ? `data-at="${at}" data-place="${escapeHtml(place || '')}" data-text="${encodeURIComponent(text)}"` : ''} data-x-window>🐦 Programar en X</a>
           <a class="tweet-btn" href="${whatsappUrl(text)}" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
           <button class="copy-btn" data-text="${encodeURIComponent(text)}">${copyLabel}</button>`;
 }

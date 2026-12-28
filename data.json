@@ -17,10 +17,11 @@
     "cities": [
       "🇦🇶 Amundsen–Scott Station - Antarctica / United States (Antarctica / USA)",
       "🇦🇶 McMurdo Station - Antarctica / United States (Antarctica / USA)",
-      "🇳🇿 Te Whanganui-a-Tara / Tāmaki Makaurau (Wellington / Auckland) - Aotearoa (New Zealand)",
+      "🇳🇿 Te Whanganui-a-Tara / Tāmaki Makaurau / Ōtautahi (Wellington / Auckland / Christchurch) - Aotearoa (New Zealand)",
       "🇰🇮 Kanton - Kiribati",
       "🇼🇸 Apia - Sāmoa (Samoa)",
-      "🇹🇴 Nukuʻalofa - Tonga"
+      "🇹🇴 Nukuʻalofa - Tonga",
+      "🇹🇰 Atafu - Tokelau"
     ]
   },
   {
@@ -31,7 +32,6 @@
       "🇺🇸 Kwajalein - M̧ajeļ / United States (Marshall Islands / USA)",
       "🇳🇷 Yaren - Naoero (Nauru)",
       "🇳🇫 Kingston - Norf'k Ailen (Norfolk Island)",
-      "🇹🇰 Atafu - Tokelau",
       "🇹🇻 Funafuti - Tuvalu",
       "🇺🇸 Wake Island - United States (USA)",
       "🇼🇫 Mata-Utu - Uvea mo Futuna (Wallis and Futuna)",
@@ -42,9 +42,8 @@
   {
     "offset": 11.0,
     "cities": [
-      "🇦🇶 Casey Station - Antarctica",
       "🇦🇶 Macquarie Island - Australia",
-      "🇦🇺 Sydney / Melbourne - Australia",
+      "🇦🇺 Sydney / Melbourne / Canberra / Hobart - Australia",
       "🇫🇲 Palikir - Micronesia",
       "🇳🇨 Nouméa - Nouvelle-Calédonie (New Caledonia)",
       "🇵🇬 Bougainville - Papua New Guinea",
@@ -68,7 +67,7 @@
       "🇵🇬 Port Moresby - Papua New Guinea",
       "🇲🇵 Saipan - Northern Mariana Islands",
       "🇦🇶 Dumont d’Urville Station - Terres australes et antarctiques françaises",
-      "🇷🇺 Владивосток (Vladivostok) - Россия (Russia)"
+      "🇷🇺 Владивосток / Хабаровск (Vladivostok / Khabarovsk) - Россия (Russia)"
     ]
   },
   {
@@ -84,9 +83,9 @@
       "🇮🇩 Jayapura - Indonesia",
       "🇹🇱 Dili - Timor-Leste (Timor-Leste)",
       "🇷🇺 Якутск (Yakutsk) - Россия (Russia)",
-      "🇰🇷 서울 (Seoul) / 부산 (Busan) - 대한민국 (South Korea)",
+      "🇰🇷 서울 / 인천 (Seoul) / 부산 (Busan / Incheon) - 대한민국 (South Korea)",
       "🇰🇵 평양 (Pyongyang) - 조선민주주의인민공화국 (North Korea)",
-      "🇯🇵 東京 (Tokyo) / 大阪 (Osaka) - 日本 (Japan)"
+      "🇯🇵 東京 / 横浜 / 名古屋 (Tokyo) / 大阪 (Osaka / Yokohama / Nagoya) - 日本 (Japan)"
     ]
   },
   {
@@ -94,16 +93,17 @@
     "cities": [
       "🇦🇺 Perth - Australia",
       "🇧🇳 Bandar Seri Begawan - Brunei Darussalam (Brunei)",
-      "🇮🇩 Nusantara / Makassar - Indonesia",
+      "🇮🇩 Nusantara / Makassar / Denpasar - Indonesia",
       "🇲🇾 Kuala Lumpur - Malaysia",
-      "🇵🇭 Maynila / Lungsod Quezon (Manila / Quezon City) - Pilipinas (Philippines)",
+      "🇵🇭 Maynila / Lungsod Quezon / Davao (Manila / Quezon City / Davao) - Pilipinas (Philippines)",
       "🇸🇬 Singapore / 新加坡 / சிங்கப்பூர் - Singapore",
       "🇲🇳 Улаанбаатар / Хархорум (Ulaanbaatar / Kharkhorum) - Монгол Улс (Mongolia)",
       "🇷🇺 Иркутск (Irkutsk) - Россия (Russia)",
-      "🇨🇳 北京 (Beijing) / 上海 (Shanghai) - 中国 (China)",
+      "🇨🇳 北京 / 广州 / 深圳 (Beijing) / 上海 (Shanghai / Guangzhou / Shenzhen) - 中国 (China)",
       "🇹🇼 台北 (Taipei) - 台灣 (Taiwan)",
       "🇲🇴 澳門 (Macau) - 澳門 (Macau)",
-      "🇭🇰 香港 (Hong Kong) - 香港 (Hong Kong)"
+      "🇭🇰 香港 (Hong Kong) - 香港 (Hong Kong)",
+      "🇦🇶 Casey Station - Antarctica"
     ]
   },
   {
@@ -111,11 +111,11 @@
     "cities": [
       "🇦🇶 Davis Station - Antarctica / Australia (Antarctica / Australia)",
       "🇨🇽 Flying Fish Cove - Christmas Island",
-      "🇮🇩 Jakarta - Indonesia",
-      "🇻🇳 Hà Nội (Hanoi) / Thành phố Hồ Chí Minh (Ho Chi Minh City) - Việt Nam (Vietnam)",
+      "🇮🇩 Jakarta / Surabaya / Bandung - Indonesia",
+      "🇻🇳 Hà Nội / Đà Nẵng (Hanoi) / Thành phố Hồ Chí Minh (Ho Chi Minh City / Da Nang) - Việt Nam (Vietnam)",
       "🇲🇳 Ховд (Hovd) - Монгол Улс (Mongolia)",
       "🇷🇺 Красноярск / Новосибирск (Krasnoyarsk / Novosibirsk) - Россия (Russia)",
-      "🇹🇭 กรุงเทพมหานคร (Bangkok) - ประเทศไทย (Thailand)",
+      "🇹🇭 กรุงเทพมหานคร / เชียงใหม่ (Bangkok / Chiang Mai) - ประเทศไทย (Thailand)",
       "🇱🇦 ວຽງຈັນ (Vientiane) - ລາວ (Laos)",
       "🇰🇭 ភ្នំពេញ (Phnom Penh) - កម្ពុជា (Cambodia)"
     ]
@@ -124,7 +124,7 @@
     "offset": 6.5,
     "cities": [
       "🇨🇨 West Island - Cocos (Keeling) Islands (Cocos Islands)",
-      "🇲🇲 နေပြည်တော် (Naypyidaw) - မြန်မာ (Myanmar)"
+      "🇲🇲 နေပြည်တော် / ရန်ကုန် (Naypyidaw / Yangon) - မြန်မာ (Myanmar)"
     ]
   },
   {
@@ -133,7 +133,7 @@
       "🇮🇴 Diego Garcia - British Indian Ocean Territory (BIOT)",
       "🇰🇬 Бишкек (Bishkek) - Кыргызстан (Kyrgyzstan)",
       "🇷🇺 Омск (Omsk) - Россия (Russia)",
-      "🇧🇩 ঢাকা (Dhaka) - বাংলাদেশ (Bangladesh)",
+      "🇧🇩 ঢাকা / চট্টগ্রাম (Dhaka / Chittagong) - বাংলাদেশ (Bangladesh)",
       "🇧🇹 ཐིམ་ཕུ (Thimphu) - འབྲུག་ཡུལ་ (Bhutan)"
     ]
   },
@@ -146,20 +146,20 @@
   {
     "offset": 5.5,
     "cities": [
-      "🇮🇳 नई दिल्ली (New Delhi) / मुंबई (Mumbai) / बेंगलुरु (Bangalore) - भारत (India)",
-      "🇱🇰 ශ්‍රී ජයවර්ධනපුර කෝට්ටේ (Sri Jayawardenepura Kotte) - ශ්‍රී ලංකා (Sri Lanka)"
+      "🇮🇳 नई दिल्ली / कोलकाता / चेन्नई / हैदराबाद (New Delhi) / मुंबई (Mumbai) / बेंगलुरु (Bangalore / Kolkata / Chennai / Hyderabad) - भारत (India)",
+      "🇱🇰 ශ්‍රී ජයවර්ධනපුර කෝට්ටේ / කොළඹ (Sri Jayawardenepura Kotte / Colombo) - ශ්‍රී ලංකා (Sri Lanka)"
     ]
   },
   {
     "offset": 5.0,
     "cities": [
-      "🇺🇿 Toshkent (Tashkent) - Oʻzbekiston (Uzbekistan)",
+      "🇺🇿 Toshkent / Samarqand (Tashkent / Samarkand) - Oʻzbekiston (Uzbekistan)",
       "🇹🇫 Port-aux-Français (Kerguelen) / Îles Crozet / Île Amsterdam - Terres australes et antarctiques françaises (French Southern and Antarctic Lands)",
       "🇹🇲 Aşgabat (Ashgabat) - Türkmenistan (Turkmenistan)",
-      "🇷🇺 Екатеринбург (Yekaterinburg) - Россия (Russia)",
+      "🇷🇺 Екатеринбург / Челябинск (Yekaterinburg / Chelyabinsk) - Россия (Russia)",
       "🇹🇯 Душанбе (Dushanbe) - Тоҷикистон (Tajikistan)",
       "🇰🇿 Астана / Алматы (Astana / Almaty) - Қазақстан (Kazakhstan)",
-      "🇵🇰 اسلام آباد (Islamabad) / کراچی (Karachi) - پاکستان (Pakistan)",
+      "🇵🇰 اسلام آباد / لاہور (Islamabad) / کراچی (Karachi / Lahore) - پاکستان (Pakistan)",
       "🇲🇻 މާލެ (Malé) - ދިވެހިރާއްޖެ (Maldives)"
     ]
   },
@@ -186,7 +186,7 @@
   {
     "offset": 3.5,
     "cities": [
-      "🇮🇷 تهران (Tehran) - ایران (Iran)"
+      "🇮🇷 تهران / مشهد (Tehran / Mashhad) - ایران (Iran)"
     ]
   },
   {
@@ -195,25 +195,23 @@
       "🇰🇲 Moroni - Comores (Comoros)",
       "🇩🇯 Djibouti - Djibouti",
       "🇪🇷 ኣስመራ (Asmara) - ኤርትራ (Eritrea)",
-      "🇰🇪 Nairobi - Kenya",
+      "🇰🇪 Nairobi / Mombasa - Kenya",
       "🇲🇬 Antananarivo - Madagasikara (Madagascar)",
       "🇾🇹 Mamoudzou - Mayotte",
       "🇸🇴 Muqdisho (Mogadiscio) - Soomaaliya (Somalia)",
-      "🇸🇸 Juba - South Sudan",
-      "🇹🇿 Dodoma - Tanzania",
-      "🇹🇷 Ankara / İstanbul / Lefkoşa (Kuzey Kıbrıs) - Türkiye (Turkey / Northern Cyprus)",
+      "🇹🇿 Dodoma / Dar es Salaam - Tanzania",
+      "🇹🇷 Ankara / İstanbul / İzmir (Ankara / İstanbul / Izmir) - Türkiye (Turkey)",
       "🇺🇬 Kampala - Uganda",
       "🇧🇾 Мінск (Minsk) - Беларусь (Belarus)",
-      "🇷🇺 Москва (Moscow) / Санкт-Петербург (Saint Petersburg) - Россия (Russia)",
+      "🇷🇺 Москва / Казань (Moscow) / Санкт-Петербург (Saint Petersburg / Kazan) - Россия (Russia)",
       "🇯🇴 عمان (Amman) - الأردن (Jordan)",
       "🇧🇭 المنامة (Manama) - البحرين (Bahrain)",
-      "🇮🇶 بغداد (Baghdad) - العراق (Iraq)",
-      "🇸🇦 الرياض (Riyadh) / جدة (Jeddah) - العربية السعودية (Saudi Arabia)",
+      "🇮🇶 بغداد / البصرة (Baghdad / Basra) - العراق (Iraq)",
+      "🇸🇦 الرياض / مكة المكرمة (Riyadh) / جدة (Jeddah / Mecca) - العربية السعودية (Saudi Arabia)",
       "🇰🇼 مدينة الكويت (Kuwait City) - الكويت (Kuwait)",
       "🇾🇪 صنعاء (Sana'a) - اليمن (Yemen)",
-      "🇸🇾 دمشق (Damascus) - سوريا (Syria)",
+      "🇸🇾 دمشق / حلب (Damascus / Aleppo) - سوريا (Syria)",
       "🇶🇦 الدوحة (Doha) - قطر (Qatar)",
-      "🇱🇧 بيروت (Beirut) - لبنان (Lebanon)",
       "🇪🇹 አዲስ አበባ (Addis Ababa) - ኢትዮጵያ (Ethiopia)"
     ]
   },
@@ -235,19 +233,21 @@
       "🇨🇩 Kisangani - République Démocratique du Congo (DR Congo)",
       "🇷🇴 București (Bucharest) - România (Romania)",
       "🇷🇼 Kigali - Rwanda",
-      "🇿🇦 Cape Town / Johannesburg - South Africa",
+      "🇿🇦 Cape Town / Johannesburg / Pretoria / Durban - South Africa",
       "🇫🇮 Helsinki - Suomi (Finland)",
       "🇿🇲 Lusaka - Zambia",
       "🇿🇼 Harare - Zimbabwe",
-      "🇬🇷 Αθήνα (Athens) - Ελλάδα (Greece)",
-      "🇨🇾 Λευκωσία (Nicosia) - Κύπρος (Cyprus)",
+      "🇬🇷 Αθήνα / Θεσσαλονίκη (Athens / Thessaloniki) - Ελλάδα (Greece)",
+      "🇨🇾 Λευκωσία / Lefkoşa (Nicosia) - Κύπρος (Cyprus)",
       "🇷🇺 Калининград (Kaliningrad) - Россия (Russia)",
-      "🇺🇦 Київ (Kyiv) - Україна (Ukraine)",
-      "🇮🇱 ירושלים (Jerusalem) - ישראל (Israel)",
+      "🇺🇦 Київ / Харків / Одеса (Kyiv / Kharkiv / Odesa) - Україна (Ukraine)",
+      "🇮🇱 ירושלים / תל אביב (Jerusalem / Tel Aviv) - ישראל (Israel)",
       "🇸🇩 الخرطوم (Khartoum) - السودان (Sudan)",
       "🇵🇸 القدس الشرقية (East Jerusalem) - فلسطين (Palestine)",
       "🇱🇾 طرابلس (Tripoli) - ليبيا (Libya)",
-      "🇪🇬 القاهرة / الإسكندرية (Cairo / Alexandria) - مصر (Egypt)"
+      "🇪🇬 القاهرة / الإسكندرية (Cairo / Alexandria) - مصر (Egypt)",
+      "🇱🇧 بيروت (Beirut) - لبنان (Lebanon)",
+      "🇸🇸 Juba - South Sudan"
     ]
   },
   {
@@ -255,41 +255,41 @@
     "cities": [
       "🇦🇩 Andorra la Vella - Andorra",
       "🇦🇴 Luanda - Angola",
-      "🇧🇪 Bruxelles / Brussel (Brussels) - Belgique / België (Belgium)",
+      "🇧🇪 Bruxelles / Brussel / Antwerpen (Brussels / Antwerp) - Belgique / België (Belgium)",
       "🇧🇯 Porto-Novo - Bénin (Benin)",
       "🇧🇦 Sarajevo - Bosna i Hercegovina (Bosnia and Herzegovina)",
-      "🇨🇲 Yaoundé - Cameroun (Cameroon)",
+      "🇨🇲 Yaoundé / Douala - Cameroun (Cameroon)",
       "🇨🇿 Praha (Prague) - Česká republika (Czech Republic)",
       "🇻🇦 Città del Vaticano - Civitas Vaticana (Vatican City)",
       "🇨🇬 Brazzaville - Congo",
       "🇲🇪 Podgorica - Crna Gora (Montenegro)",
       "🇩🇰 København (Copenhagen) - Danmark (Denmark)",
-      "🇩🇪 Berlin / Hamburg / München (Munich) - Deutschland (Germany)",
+      "🇩🇪 Berlin / Hamburg / München / Frankfurt am Main / Köln (Munich / Frankfurt / Cologne) - Deutschland (Germany)",
       "🇪🇸 Ceuta - España (Spain)",
-      "🇪🇸 Madrid / Barcelona - España (Spain)",
+      "🇪🇸 Madrid / Barcelona / Valencia / Sevilla (Madrid / Barcelona / Valencia / Seville) - España (Spain)",
       "🇪🇸 Melilla - España (Spain)",
       "🇫🇷 Paris / Marseille / Lyon - France",
       "🇬🇦 Libreville - Gabon",
       "🇬🇮 Gibraltar - Gibraltar (Gibraltar - UK)",
       "🇬🇶 Malabo - Guinea Ecuatorial (Equatorial Guinea)",
       "🇭🇷 Zagreb - Hrvatska (Croatia)",
-      "🇮🇹 Roma (Rome) / Milano (Milan) - Italia (Italy)",
+      "🇮🇹 Roma / Napoli / Torino (Rome) / Milano (Milan / Naples / Turin) - Italia (Italy)",
       "🇽🇰 Prishtinë (Pristina) - Kosova (Kosovo)",
       "🇱🇮 Vaduz - Liechtenstein",
       "🇱🇺 Luxembourg - Luxembourg",
       "🇭🇺 Budapest - Magyarország (Hungary)",
       "🇲🇹 Valletta - Malta",
-      "🇳🇱 Amsterdam - Nederland (Netherlands)",
+      "🇳🇱 Amsterdam / Rotterdam - Nederland (Netherlands)",
       "🇳🇪 Niamey - Niger",
       "🇳🇬 Abuja / Lagos - Nigeria",
       "🇳🇴 Oslo - Norge (Norway)",
       "🇦🇹 Wien (Vienna) - Österreich (Austria)",
-      "🇵🇱 Warszawa (Warsaw) - Polska (Poland)",
+      "🇵🇱 Warszawa / Kraków (Warsaw / Krakow) - Polska (Poland)",
       "🇲🇨 Monaco-Ville - Principauté de Monaco (Principality of Monaco)",
       "🇨🇫 Bangui - République centrafricaine (Central African Republic)",
       "🇨🇩 Kinshasa - République Démocratique du Congo (DR Congo)",
       "🇸🇲 San Marino - San Marino",
-      "🇨🇭 Bern - Schweiz / Suisse / Svizzera (Switzerland)",
+      "🇨🇭 Bern / Zürich / Genève (Bern / Zurich / Geneva) - Schweiz / Suisse / Svizzera (Switzerland)",
       "🇦🇱 Tiranë (Tirana) - Shqipëria (Albania)",
       "🇸🇮 Ljubljana - Slovenija (Slovenia)",
       "🇸🇰 Bratislava - Slovensko (Slovakia)",
@@ -297,9 +297,10 @@
       "🇹🇩 N'Djaména - Tchad (Chad)",
       "🇲🇰 Скопје (Skopje) - Северна Македонија (North Macedonia)",
       "🇷🇸 Београд (Belgrade) - Србија (Serbia)",
-      "🇩🇿 الجزائر (Algiers) - الجزائر (Algeria)",
-      "🇲🇦 الرباط (Rabat) - المغرب (Morocco)",
-      "🇹🇳 تونس (Tunis) - تونس (Tunisia)"
+      "🇩🇿 الجزائر / وهران (Algiers / Oran) - الجزائر (Algeria)",
+      "🇹🇳 تونس (Tunis) - تونس (Tunisia)",
+      "🇳🇴 Jan Mayen - Norge (Norway)",
+      "🇳🇴 Svalbard - Norge (Norway)"
     ]
   },
   {
@@ -308,9 +309,9 @@
       "🇦🇨 Georgetown - Ascension Island (Ascension Island - UK)",
       "🇧🇫 Ouagadougou - Burkina Faso",
       "🇨🇮 Abidjan - Côte d'Ivoire (Ivory Coast)",
-      "🇮🇪 Baile Átha Cliath (Dublin) - Éire (Ireland)",
+      "🇮🇪 Baile Átha Cliath / Corcaigh (Dublin / Cork) - Éire (Ireland)",
       "🇮🇲 Douglas - Ellan Vannin (Isle of Man)",
-      "🏴󠁧󠁢󠁥󠁮󠁧󠁿 London / Liverpool / Manchester - England",
+      "🏴󠁧󠁢󠁥󠁮󠁧󠁿 London / Liverpool / Manchester / Birmingham - England",
       "🇫🇴 Tórshavn - Føroyar (Faroe Islands)",
       "🇬🇲 Banjul - Gambia",
       "🇬🇭 Accra - Ghana",
@@ -323,19 +324,19 @@
       "🇱🇷 Monrovia - Liberia",
       "🇲🇱 Bamako - Mali",
       "🇲🇷 Nouakchott - Mauritanie (Mauritania)",
-      "🇳🇴 Jan Mayen - Norge (Norway)",
-      "🇳🇴 Svalbard - Norge (Norway)",
       "🇬🇧 Belfast - Northern Ireland (Northern Ireland - UK)",
-      "🇵🇹 Lisboa (Lisbon) - Portugal",
+      "🇵🇹 Lisboa / Porto (Lisbon / Porto) - Portugal",
       "🇸🇹 São Tomé - São Tomé e Príncipe (São Tomé and Príncipe)",
-      "🏴󠁧󠁢󠁳󠁣󠁴󠁿 Edinburgh - Scotland",
+      "🏴󠁧󠁢󠁳󠁣󠁴󠁿 Edinburgh / Glasgow - Scotland",
       "🇸🇳 Dakar - Sénégal (Senegal)",
       "🇸🇱 Freetown - Sierra Leone",
       "🇹🇬 Lomé - Togo",
       "🇹🇦 Edinburgh of the Seven Seas - Tristan da Cunha (Tristan da Cunha - UK)",
       "🇬🇧 London - United Kingdom",
       "🏴󠁧󠁢󠁷󠁬󠁳󠁿 Caerdydd (Cardiff) - Wales",
-      "🇪🇭 تيفاريتي (Tifariti) - الجمهورية العربية الصحراوية الديمقراطية (Sahrawi Arab Democratic Republic)"
+      "🇪🇭 تيفاريتي (Tifariti) - الجمهورية العربية الصحراوية الديمقراطية (Sahrawi Arab Democratic Republic)",
+      "🇲🇦 الرباط / الدار البيضاء (Rabat / Casablanca) - المغرب (Morocco)",
+      "🇸🇭 Jamestown - Saint Helena"
     ]
   },
   {
@@ -349,8 +350,7 @@
     "offset": -2.0,
     "cities": [
       "🇧🇷 Fernando de Noronha - Brasil (Brazil)",
-      "🇬🇱 Nuuk - Kalaallit Nunaat (Greenland)",
-      "🇸🇭 Jamestown - Saint Helena"
+      "🇬🇱 Nuuk - Kalaallit Nunaat (Greenland)"
     ]
   },
   {
@@ -359,16 +359,17 @@
       "🇦🇶 Rothera Research Station - Antarctica / United Kingdom (Antarctica / UK)",
       "🇦🇶 Palmer Station - Antarctica / United States (Antarctica / USA)",
       "🇦🇶 Base Marambio - Antártida / Argentina (Antarctica / Argentina)",
-      "🇦🇷 Buenos Aires / Córdoba / Rosario - Argentina",
+      "🇦🇷 Buenos Aires / Córdoba / Rosario / Mendoza - Argentina",
       "🇦🇷 Islas Georgias del Sur - Argentina (South Georgia Islands)",
       "🇦🇷 Islas Sandwich del Sur - Argentina (South Sandwich Islands)",
       "🇦🇷 Puerto Argentino - Argentina",
-      "🇧🇷 Brasília / Rio de Janeiro / São Paulo - Brasil (Brazil)",
-      "🇨🇱 Santiago - Chile",
+      "🇧🇷 Brasília / Rio de Janeiro / São Paulo / Salvador / Belo Horizonte / Porto Alegre / Recife - Brasil (Brazil)",
+      "🇨🇱 Santiago / Valparaíso / Concepción - Chile",
       "🇵🇾 Asunción - Paraguay",
       "🇵🇲 Saint-Pierre - Saint-Pierre-et-Miquelon (Saint Pierre and Miquelon)",
       "🇸🇷 Paramaribo - Suriname",
-      "🇺🇾 Montevideo - Uruguay"
+      "🇺🇾 Montevideo - Uruguay",
+      "🇬🇫 Cayenne - Guyane (French Guiana)"
     ]
   },
   {
@@ -385,7 +386,7 @@
       "🇦🇼 Oranjestad - Aruba",
       "🇧🇧 Bridgetown - Barbados",
       "🇧🇲 Hamilton - Bermuda",
-      "🇧🇴 Sucre / La Paz - Bolivia",
+      "🇧🇴 Sucre / La Paz / Santa Cruz de la Sierra - Bolivia",
       "🇧🇶 Kralendijk - Bonaire / Caribisch Nederland (Caribbean Netherlands)",
       "🇧🇷 Manaus - Brasil (Brazil)",
       "🇻🇬 Road Town - British Virgin Islands (Virgin Islands - UK)",
@@ -396,7 +397,6 @@
       "🇬🇩 St. George's - Grenada",
       "🇬🇵 Basse-Terre - Guadeloupe",
       "🇬🇾 Georgetown - Guyana",
-      "🇬🇫 Cayenne - Guyane (French Guiana)",
       "🇲🇶 Fort-de-France - Martinique",
       "🇲🇸 Brades - Montserrat",
       "🇵🇷 San Juan - Puerto Rico",
@@ -409,55 +409,55 @@
       "🇸🇽 Philipsburg - Sint Maarten (Sint Maarten - Netherlands)",
       "🇹🇹 Port of Spain - Trinidad and Tobago",
       "🇻🇮 Charlotte Amalie - U.S. Virgin Islands (Virgin Islands - USA)",
-      "🇻🇪 Caracas - Venezuela"
+      "🇻🇪 Caracas / Maracaibo - Venezuela",
+      "🇨🇺 La Habana / Santiago de Cuba - Cuba"
     ]
   },
   {
     "offset": -5.0,
     "cities": [
       "🇧🇸 Nassau - Bahamas",
-      "🇨🇦 Québec / Toronto / Montreal - Canada",
+      "🇨🇦 Ottawa / Toronto / Montréal / Québec / Winnipeg - Canada",
       "🇰🇾 George Town - Cayman Islands",
       "🇨🇱 Isla de Pascua (Rapa Nui) - Chile",
-      "🇨🇴 Bogotá - Colombia",
-      "🇨🇺 La Habana - Cuba",
+      "🇨🇴 Bogotá / Medellín / Cali - Colombia",
       "🇺🇸 Guantanamo Bay - Cuba / United States (Cuba / USA)",
-      "🇪🇨 Quito - Ecuador",
+      "🇪🇨 Quito / Guayaquil - Ecuador",
       "🇭🇹 Port-au-Prince - Haïti (Haiti)",
       "🇯🇲 Kingston - Jamaica",
       "🇲🇽 Cancún - México (Mexico)",
       "🇵🇦 Panamá - Panamá (Panama)",
-      "🇵🇪 Lima - Perú (Peru)",
+      "🇵🇪 Lima / Arequipa / Cusco - Perú (Peru)",
       "🇹🇨 Cockburn Town - Turks and Caicos Islands",
-      "🇺🇸 New York / Miami / Washington D.C. - United States (USA)"
+      "🇺🇸 New York / Miami / Washington D.C. / Boston / Philadelphia / Atlanta - United States (USA)"
     ]
   },
   {
     "offset": -6.0,
     "cities": [
       "🇧🇿 Belmopan - Belize",
-      "🇨🇦 Winnipeg - Canada",
+      "🇨🇦 Edmonton / Calgary - Canada",
       "🇨🇷 San José - Costa Rica",
       "🇸🇻 San Salvador - El Salvador",
       "🇬🇹 Ciudad de Guatemala - Guatemala",
       "🇭🇳 Tegucigalpa - Honduras",
-      "🇲🇽 Ciudad de México / Guadalajara / Monterrey - México (Mexico)",
+      "🇲🇽 Ciudad de México / Guadalajara / Monterrey / Puebla (Ciudad de México / Guadalajara / Monterrey / Puebla) - México (Mexico)",
       "🇳🇮 Managua - Nicaragua",
-      "🇺🇸 Chicago / Dallas - United States (USA)"
+      "🇺🇸 Chicago / Dallas / Houston / San Antonio - United States (USA)"
     ]
   },
   {
     "offset": -7.0,
     "cities": [
-      "🇨🇦 Edmonton - Canada",
-      "🇲🇽 El Paso - México / United States (Mexico / USA)",
-      "🇺🇸 Denver - United States (USA)"
+      "🇨🇦 Vancouver / Whitehorse / Dawson - Canada",
+      "🇲🇽 Ciudad Juárez - México (Mexico)",
+      "🇺🇸 Denver / Phoenix / El Paso - United States (USA)"
     ]
   },
   {
     "offset": -8.0,
     "cities": [
-      "🇨🇦 Vancouver / Dawson - Canada",
+      "🇲🇽 Tijuana - México (Mexico)",
       "🇫🇷 Île Clipperton - France (Clipperton Island - France)",
       "🇵🇳 Adamstown - Pitcairn Islands (Pitcairn Island)",
       "🇺🇸 Los Angeles / San Francisco / Seattle - United States (USA)"

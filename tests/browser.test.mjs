@@ -229,7 +229,23 @@ await test('los tuits suman otras ciudades cuando entran', async ({ page }) => {
     const z = ZONES.find(z => z.offset === 11);
     return buildTweets(formatUtcLabel(11), z.cities, HEADER_DEFAULTS.newyear(2027)).join('\n');
   });
-  assert(texto.includes('Sydney, Melbourne, Australia'), 'falta Melbourne');
+  assert(texto.includes('Sydney, Melbourne'), 'falta Melbourne');
+});
+
+await test('husos vigentes al 31/12/2026 y banderas británicas', async ({ page }) => {
+  await page.goto(BASE);
+  await page.waitForSelector('.zone-meta', { state: 'attached' });
+  const r = await page.evaluate(() => {
+    const huso = n => ZONES.find(z => z.cities.some(c => c.includes(n))).offset;
+    const tuits = o => buildTweets(formatUtcLabel(o), ZONES.find(z => z.offset === o).cities, HEADER_DEFAULTS.newyear(2027)).join('\n');
+    return {
+      husos: [huso('الدار البيضاء'), huso('بيروت'), huso('Vancouver'), huso('Edmonton'), huso('Winnipeg'), huso('La Habana'), huso('Tokelau'), huso('Svalbard')],
+      reino: tuits(0), ultramar: tuits(-4)
+    };
+  });
+  assert(r.husos.join() === '0,2,-7,-6,-5,-4,13,1', `husos: ${r.husos}`);
+  assert(r.reino.includes('🏴\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}England'), 'falta la bandera de England');
+  assert(r.ultramar.includes('🇬🇧The Valley'), 'Anguilla sin bandera del Reino Unido');
 });
 
 await test('fechas de Nyepi, Nowruz y Año Nuevo islámico 2027', async ({ page }) => {

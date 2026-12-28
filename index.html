@@ -1141,10 +1141,13 @@ function localLines(entries){
     const normal = names.filter(n => !special.includes(n));
     if (normal.length && (!g.main || preferred)) g.main = preferred || normal[0];
   }
-  // Reino Unido: una sola línea con los nombres de sus cuatro naciones.
+  // Reino Unido: una sola línea con sus cuatro naciones, cada una con su bandera
+  // (Irlanda del Norte no tiene emoji propio y usa la del Reino Unido).
   const uk = [...groups.entries()].filter(([, g]) => UK_NATIONS.includes(g.country));
   if (uk.length > 1){
-    groups.set('uk', { flag: '🇬🇧', country: 'UK', main: uk.map(([, g]) => g.country).join(', '), extra: [], rest: [], all: [] });
+    const order = k => UK_NATIONS.indexOf(k.country);
+    const names = uk.map(([, g]) => g).sort((a, b) => order(a) - order(b)).map(g => `${g.flag}${g.country}`);
+    groups.set('uk', { flag: '', country: 'UK', main: names.join(', '), extra: [], rest: [], all: [] });
     for (const [key] of uk) groups.delete(key);
   }
   // "M̧ajeļ / United States" va en la línea de M̧ajeļ (igual Guantanamo en Cuba).
@@ -1162,11 +1165,15 @@ function localLines(entries){
   });
 }
 
+// Los territorios británicos de ultramar van con la bandera del Reino Unido.
+const UK_OVERSEAS = ['🇦🇮', '🇧🇲', '🇻🇬', '🇰🇾', '🇬🇮', '🇲🇸', '🇵🇳', '🇸🇭', '🇦🇨', '🇹🇦', '🇹🇨', '🇮🇴'];
+
 function lineText(g){
+  const flag = UK_OVERSEAS.includes(g.flag) ? '🇬🇧' : g.flag;
   // "Singapore, Singapore" se escribe una sola vez.
-  if (g.shown.length === 1 && g.country.startsWith(g.shown[0])) return `${g.flag}${g.country}`;
+  if (g.shown.length === 1 && g.country.startsWith(g.shown[0])) return `${flag}${g.country}`;
   const cities = g.shown.join(', ').replace('Islas Georgias del Sur, Islas Sandwich del Sur', 'Georgias y Sandwich del Sur');
-  return `${g.flag}${cities}${g.country ? `, ${g.country}` : ''}`.trim();
+  return `${flag}${cities}${g.country ? `, ${g.country}` : ''}`.trim();
 }
 
 function buildTweets(utcLabel, cities, header){

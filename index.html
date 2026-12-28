@@ -1111,6 +1111,10 @@ const MAIN_FIRST = ['Madrid', 'Toronto'];
 
 // Lista para los tuits: ciudad y país en su idioma oficial, sin las traducciones
 // entre paréntesis. Una línea por país.
+// Capitales que no son el primer lugar de su entrada (o países con varias):
+// se nombran siempre y las otras ciudades del país pasan a ser relleno.
+const CAPITALS = ['Washington D.C.', 'Ottawa', 'Canberra', 'Cape Town', 'Pretoria', 'Bloemfontein', 'Yamoussoukro', 'Ciudad de la Paz', 'Sucre', 'La Paz', 'Las Palmas de Gran Canaria', 'Santa Cruz de Tenerife'];
+
 function localLines(entries){
   const groups = new Map();
   for (const entry of entries.filter(e => !DUPLICATED.test(e))){
@@ -1146,7 +1150,7 @@ function localLines(entries){
   const uk = [...groups.entries()].filter(([, g]) => UK_NATIONS.includes(g.country));
   if (uk.length > 1){
     const order = k => UK_NATIONS.indexOf(k.country);
-    const names = uk.map(([, g]) => g).sort((a, b) => order(a) - order(b)).map(g => `${g.flag}${g.country}`);
+    const names = uk.map(([, g]) => g).sort((a, b) => order(a) - order(b)).map(g => `${g.flag}${g.main} (${g.country})`);
     groups.set('uk', { flag: '', country: 'UK', main: names.join(', '), extra: [], rest: [], all: [] });
     for (const [key] of uk) groups.delete(key);
   }
@@ -1158,6 +1162,11 @@ function localLines(entries){
     groups.delete(key);
   }
   return [...groups.values()].map(g => {
+    const capitals = [...new Set(g.all)].filter(c => CAPITALS.includes(c));
+    if (capitals.length){
+      g.main = '';
+      g.extra = [...capitals, ...g.extra.filter(c => !capitals.includes(c))];
+    }
     const shown = [g.main, ...g.extra].filter(Boolean);
     g.rest = [...new Set(g.all)].filter(c => !shown.includes(c));
     if (!shown.length) shown.push(g.all[0]);

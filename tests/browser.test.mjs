@@ -244,8 +244,18 @@ await test('husos vigentes al 31/12/2026 y banderas británicas', async ({ page 
     };
   });
   assert(r.husos.join() === '0,2,-7,-6,-5,-4,13,1', `husos: ${r.husos}`);
-  assert(r.reino.includes('🏴\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}England'), 'falta la bandera de England');
+  assert(r.reino.includes('🏴\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}London (England)'), 'falta London con la bandera de England');
   assert(r.ultramar.includes('🇬🇧The Valley'), 'Anguilla sin bandera del Reino Unido');
+});
+
+await test('todas las capitales salen en los tuits', async ({ page }) => {
+  await page.goto(BASE);
+  await page.waitForSelector('.zone-meta', { state: 'attached' });
+  const faltan = await page.evaluate(() => {
+    const txt = ZONES.map(z => buildTweets(formatUtcLabel(z.offset), z.cities, HEADER_DEFAULTS.newyear(2027)).join('\n')).join('\n');
+    return ['London', 'Edinburgh', 'Caerdydd', 'Belfast', 'Washington D.C.', 'Ottawa', 'Canberra', 'Pretoria', 'Bloemfontein', 'Yamoussoukro', 'Ciudad de la Paz', 'Santa Cruz de Tenerife', 'La Paz', 'София'].filter(c => !txt.includes(c));
+  });
+  assert(faltan.length === 0, `faltan: ${faltan.join(', ')}`);
 });
 
 await test('fechas de Nyepi, Nowruz y Año Nuevo islámico 2027', async ({ page }) => {

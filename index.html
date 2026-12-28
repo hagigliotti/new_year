@@ -1200,18 +1200,58 @@ function lineText(g){
   return `${flag}${cities}${g.country ? `, ${g.country}` : ''}`.trim();
 }
 
-// Variante "solo países": bandera y país; entre paréntesis quedan los territorios que no se pueden perder.
+// Variante "solo países". Si un país está en varios husos (o es una isla suya),
+// entre paréntesis va qué parte celebra en ese huso.
+const ISLANDS_ALSO = /Svalbard|Kiritimati|Kanton|Tarawa/;
 const NOT_IN_COUNTRY_MODE = /Station|Barcelona|Valencia|Ceuta|Melilla/;
-function countryText(g){
-  if (g.country === 'UK' && !g.flag) return '🇬🇧UK';
-  const flag = UK_OVERSEAS.includes(g.flag) ? '🇬🇧' : g.flag;
-  const places = g.shown.filter(n => ALWAYS_NAMED.test(n) && !NOT_IN_COUNTRY_MODE.test(n));
-  return `${flag}${shortCountry(g.country) || g.shown[0]}${places.length ? ` (${places.join(', ')})` : ''}`;
+const MAX_PLACES = 3;
+// "Alaska / United States" es Alaska, dentro de USA.
+const US_PART = / \/ United States$/;
+const US_STATES = ['Alaska', 'Hawaii'];
+function countryName(country){
+  return US_PART.test(country) ? 'USA' : shortCountry(country);
+}
+function multiZoneCountries(){
+  const seen = new Map();
+  for (const z of ZONES){
+    for (const g of localLines(z.cities)){
+      const name = countryName(g.country);
+      if (!seen.has(name)) seen.set(name, new Set());
+      seen.get(name).add(z.offset);
+    }
+  }
+  return new Set([...seen].filter(([, zones]) => zones.size > 1).map(([name]) => name));
+}
+function countryLines(groups){
+  const multi = multiZoneCountries();
+  const lines = new Map();
+  for (const g of groups){
+    if (g.country === 'UK' && !g.flag){ lines.set('UK', { head: '🇬🇧UK', places: [] }); continue; }
+    const name = countryName(g.country) || g.shown[0];
+    const flag = UK_OVERSEAS.includes(g.flag) ? '🇬🇧' : g.flag;
+    // Solo Alaska y Hawái son parte de USA; las bases en otro país van por su nombre.
+    const part = US_STATES.find(state => g.country === `${state} / United States`);
+    // "London, Kiritimati" es un pueblo de la isla Kiritimati: se nombra la isla.
+    const all = [...g.shown, ...g.rest].map(n => n.split(', ').pop());
+    let places = all.filter(n => (ALWAYS_NAMED.test(n) || ISLANDS_ALSO.test(n)) && !NOT_IN_COUNTRY_MODE.test(n));
+    if (part) places = [part, ...places];
+    else if (multi.has(name)){
+      // Los territorios van todos; las ciudades, hasta completar unas pocas.
+      for (const n of all){
+        if (places.length >= MAX_PLACES) break;
+        if (!places.includes(n)) places.push(n);
+      }
+    }
+    const key = `${flag}|${name}`;
+    if (!lines.has(key)) lines.set(key, { head: `${flag}${name}`, places: [] });
+    lines.get(key).places.push(...places);
+  }
+  return [...lines.values()].map(l => l.places.length ? `${l.head} (${[...new Set(l.places)].join(', ')})` : l.head);
 }
 
 function buildTweets(utcLabel, cities, header){
   const groups = localLines(cities);
-  if (tweetFormat === 'paises') return packTweets(utcLabel, groups.map(countryText), header);
+  if (tweetFormat === 'paises') return packTweets(utcLabel, countryLines(groups), header);
   let tweets = packTweets(utcLabel, groups.map(lineText), header);
   // Con el espacio que sobra se suman más ciudades, una por país y por vuelta.
   const rounds = Math.max(0, ...groups.map(g => g.rest.length));

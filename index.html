@@ -1150,7 +1150,7 @@ function localLines(entries){
   const uk = [...groups.entries()].filter(([, g]) => UK_NATIONS.includes(g.country));
   if (uk.length > 1){
     const order = k => UK_NATIONS.indexOf(k.country);
-    const names = uk.map(([, g]) => g).sort((a, b) => order(a) - order(b)).map(g => `${g.flag}${g.main} (${g.country})`);
+    const names = uk.map(([, g]) => g).sort((a, b) => order(a) - order(b)).map(g => g.country === 'Northern Ireland' ? `${g.flag}${g.main} (${g.country})` : `${g.flag}${g.main}`);
     groups.set('uk', { flag: '', country: 'UK', main: names.join(', '), extra: [], rest: [], all: [] });
     for (const [key] of uk) groups.delete(key);
   }
@@ -1178,7 +1178,7 @@ function localLines(entries){
 const UK_OVERSEAS = ['🇦🇮', '🇧🇲', '🇻🇬', '🇰🇾', '🇬🇮', '🇲🇸', '🇵🇳', '🇸🇭', '🇦🇨', '🇹🇦', '🇹🇨', '🇮🇴'];
 
 function lineText(g){
-  g = { ...g, country: g.country.replace(/United States/g, 'USA') };
+  g = { ...g, country: g.country.replace(/United States/g, 'USA').replace('République Démocratique du Congo', 'RD Congo').replace('الجمهورية العربية الصحراوية الديمقراطية', 'الصحراء الغربية').replace('Terres australes et antarctiques françaises', 'TAAF').replace(' / Suisse / Svizzera', '').replace(' / België', '').replace(/ \/ (USA|Caribisch Nederland)$/, '') };
   const flag = UK_OVERSEAS.includes(g.flag) ? '🇬🇧' : g.flag;
   // "Singapore, Singapore" se escribe una sola vez.
   if (g.shown.length === 1 && g.country.startsWith(g.shown[0])) return `${flag}${g.country}`;
@@ -1222,7 +1222,14 @@ function packTweets(utcLabel, lines, header){
       const free = tight.find(p => fits([...p, city]));
       if (free) free.push(city); else tight.push([city]);
     }
-    const parts = tight.length < inOrder.length ? tight : inOrder;
+    const ffd = [];
+    for (const city of [...lines].sort((a, b) => twLen(b) - twLen(a))){
+      const free = ffd.find(p => fits([...p, city]));
+      if (free) free.push(city); else ffd.push([city]);
+    }
+    ffd.forEach(p => p.sort((a, b) => lines.indexOf(a) - lines.indexOf(b)));
+    const best = tight.length < inOrder.length ? tight : inOrder;
+    const parts = ffd.length < best.length ? ffd : best;
     if (String(parts.length).length <= String(guess).length){
       const n = parts.length;
       return parts.map((g, i) => prefix + g.join('\n') + `\n\n🧵 ${i+1}/${n}`);

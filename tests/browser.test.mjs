@@ -214,9 +214,10 @@ await test('los tuits de Año Nuevo entran en 280 y no pasan de 50 por día en I
       .filter(n => !nombrados.includes(n));
     const espana = ZONES.find(z => z.offset === 1);
     const todo = buildTweets(formatUtcLabel(1), espana.cities, head).join('\n');
-    return { largos: largos.length, max, madrid: todo.includes('Madrid'), faltan };
+    return { largos: largos.length, max, total: salidas.length, madrid: todo.includes('Madrid'), faltan };
   });
   assert(r.largos === 0, 'hay tuits de más de 280');
+  assert(r.total <= 50, `son ${r.total} tuits de Año Nuevo, máximo 50`);
   assert(r.max <= 50, `${r.max} tuits en un día`);
   assert(r.faltan.length === 0, `faltan: ${r.faltan.join(', ')}`);
   assert(r.madrid, 'falta Madrid como ciudad principal de España');
@@ -244,7 +245,7 @@ await test('husos vigentes al 31/12/2026 y banderas británicas', async ({ page 
     };
   });
   assert(r.husos.join() === '0,2,-7,-6,-5,-4,13,1', `husos: ${r.husos}`);
-  assert(r.reino.includes('🏴\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}London (England)'), 'falta London con la bandera de England');
+  assert(r.reino.includes('🏴\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}London'), 'falta London con la bandera de England');
   assert(r.ultramar.includes('🇬🇧The Valley'), 'Anguilla sin bandera del Reino Unido');
 });
 

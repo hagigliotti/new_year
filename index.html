@@ -1028,7 +1028,7 @@ let TOTAL_ZONES = 37;
 const HEADER_DEFAULTS = {
   newyear: (year) => {
     const y = String(year).padStart(4,'0');
-    return `🎆 ${emojify(y.slice(0,2))} #HappyNewYear ${emojify(y.slice(2))} ✨\n🥂🍾🎇🎉🎊🥳🪅🕛🌟💫🍀✨🎆`;
+    return `🎆#HappyNewYear ${y}🥂`;
   },
   christmas: (year) => {
     const y = String(year).padStart(4,'0');
@@ -1038,7 +1038,7 @@ const HEADER_DEFAULTS = {
 // Saludos por defecto de versiones anteriores: si alguien tiene guardado uno
 // de estos (sin haberlo editado), se reemplaza por el nuevo.
 const OLD_HEADER_DEFAULTS = {
-  newyear: (y) => [`${emojify(y.slice(0,2))} #HappyNewYear ${emojify(y.slice(2))}\n🎇🥂🌟🪅💫💙🎉✨🍾🎆`, `🎆✨ ${emojify(y.slice(0,2))} #HappyNewYear ${emojify(y.slice(2))} ✨🎆\n🥂🍾🎇🌟🎉💫`],
+  newyear: (y) => [`🎆 ${emojify(y.slice(0,2))} #HappyNewYear ${emojify(y.slice(2))} ✨\n🥂🍾🎇🎉🎊🥳🪅🕛🌟💫🍀✨🎆`, `${emojify(y.slice(0,2))} #HappyNewYear ${emojify(y.slice(2))}\n🎇🥂🌟🪅💫💙🎉✨🍾🎆`, `🎆✨ ${emojify(y.slice(0,2))} #HappyNewYear ${emojify(y.slice(2))} ✨🎆\n🥂🍾🎇🌟🎉💫`],
   christmas: (y) => [`${emojify(y.slice(0,2))} #FelizNavidad ${emojify(y.slice(2))}\n🎄🎅🦌❄️🎁⛄🕯️✨🌟`, `🎄✨ ${emojify(y.slice(0,2))} #FelizNavidad ${emojify(y.slice(2))} ✨🎄\n🎅🦌❄️🎁⛄🕯️🌟`]
 };
 const MODE_DATE = { newyear: [0,1], christmas: [11,25] }; // [month(0-idx), day]
@@ -1097,21 +1097,115 @@ function twLen(s){
 // Si no entra en 280, reparte las ciudades en un hilo llenando cada tuit
 // hasta el máximo exacto, con "🧵 1/3" al final.
 const TWEET_MAX = 280;
+// Para no pasar el tope diario de X, cada país va en una línea con su capital o
+// ciudad principal. Las islas, territorios de ultramar y bases se nombran
+// siempre. Las demás ciudades se suman solo si entran sin agregar tuits.
+const ALWAYS_NAMED = /Station|Base Marambio|Pituffik|Clipperton|Georgias|Sandwich|Diego Garcia|Guantanamo Bay|Wake Island|Mayotte|Montserrat|Saint-Barthélemy|Saint-Martin|Jan Mayen|Ascension|Tristan da Cunha|Kwajalein|Puerto Argentino|Île Amsterdam|Îles Crozet|Ceuta|Melilla/;
+const UK_NATIONS = ['England', 'Scotland', 'Wales', 'Northern Ireland'];
+// Las bases antárticas comparten línea.
+const ANTARCTIC = /^Ant(arctica|ártida)/;
+// En el huso 0, England ya nombra a London.
+const DUPLICATED = /London - United Kingdom/;
+// Cuando el primer lugar de un país no es el principal.
+const MAIN_FIRST = ['Madrid', 'Toronto'];
+
+// Lista para los tuits: ciudad y país en su idioma oficial, sin las traducciones
+// entre paréntesis. Una línea por país.
+function localLines(entries){
+  const groups = new Map();
+  for (const entry of entries.filter(e => !DUPLICATED.test(e))){
+    // Primero se quitan los paréntesis (algunas traducciones traen " - " adentro).
+    let text = entry, prev;
+    do { prev = text; text = text.replace(/\s*\([^()]*\)/g, ''); } while (text !== prev);
+    const m = text.match(/^(\p{Regional_Indicator}{2}|🏴[\u{E0000}-\u{E007F}]+)\s*/u);
+    const flag = m ? m[1] : '';
+    const rest = text.slice(m ? m[0].length : 0).trim();
+    const cut = rest.lastIndexOf(' - ');
+    const city = cut < 0 ? rest : rest.slice(0, cut);
+    const country = cut < 0 ? '' : rest.slice(cut + 3);
+    const antarctic = flag === '🇦🇶' && ANTARCTIC.test(country);
+    const key = antarctic ? `${flag}|antarctic` : `${flag}|${country}`;
+    const names = city.split(' / ');
+    const preferred = names.find(n => MAIN_FIRST.includes(n));
+    if (!groups.has(key)) groups.set(key, { flag, country, main: '', extra: [], rest: [], all: [] });
+    const g = groups.get(key);
+    if (antarctic){
+      g.country = g.country.startsWith('Antártida') || country.startsWith('Antártida') ? 'Antártida' : 'Antarctica';
+      g.extra.push(...names.map(n => n.replace(/ (Research )?Station$/, '')));
+      continue;
+    }
+    g.all.push(...names);
+    // Si toda la entrada es un territorio (Mayotte, Kwajalein...), se nombra igual.
+    const special = names.filter(n => ALWAYS_NAMED.test(n));
+    g.extra.push(...special);
+    const normal = names.filter(n => !special.includes(n));
+    if (normal.length && (!g.main || preferred)) g.main = preferred || normal[0];
+  }
+  // Reino Unido: una sola línea con los nombres de sus cuatro naciones.
+  const uk = [...groups.entries()].filter(([, g]) => UK_NATIONS.includes(g.country));
+  if (uk.length > 1){
+    groups.set('uk', { flag: '🇬🇧', country: 'UK', main: uk.map(([, g]) => g.country).join(', '), extra: [], rest: [], all: [] });
+    for (const [key] of uk) groups.delete(key);
+  }
+  // "M̧ajeļ / United States" va en la línea de M̧ajeļ (igual Guantanamo en Cuba).
+  for (const [key, g] of groups){
+    const own = [...groups.values()].find(o => o !== g && `${o.country} / United States` === g.country);
+    if (!own) continue;
+    own.extra.push(...g.extra, ...(g.extra.length ? [] : [g.main]));
+    groups.delete(key);
+  }
+  return [...groups.values()].map(g => {
+    const shown = [g.main, ...g.extra].filter(Boolean);
+    g.rest = [...new Set(g.all)].filter(c => !shown.includes(c));
+    if (!shown.length) shown.push(g.all[0]);
+    return { flag: g.flag, country: g.country, shown, rest: g.rest };
+  });
+}
+
+function lineText(g){
+  // "Singapore, Singapore" se escribe una sola vez.
+  if (g.shown.length === 1 && g.country.startsWith(g.shown[0])) return `${g.flag}${g.country}`;
+  const cities = g.shown.join(', ').replace('Islas Georgias del Sur, Islas Sandwich del Sur', 'Georgias y Sandwich del Sur');
+  return `${g.flag}${cities}${g.country ? `, ${g.country}` : ''}`.trim();
+}
+
 function buildTweets(utcLabel, cities, header){
-  const prefix = `🕛 ${utcLabel}\n${header.trim()}\n\n`;
-  const single = prefix + cities.join('\n');
+  const groups = localLines(cities);
+  let tweets = packTweets(utcLabel, groups.map(lineText), header);
+  // Con el espacio que sobra se suman más ciudades, una por país y por vuelta.
+  const rounds = Math.max(0, ...groups.map(g => g.rest.length));
+  for (let r = 0; r < rounds; r++){
+    for (const g of groups){
+      if (r >= g.rest.length) continue;
+      g.shown.push(g.rest[r]);
+      const next = packTweets(utcLabel, groups.map(lineText), header);
+      if (next.length === tweets.length && next.every(t => twLen(t) <= TWEET_MAX)) tweets = next;
+      else g.shown.pop();
+    }
+  }
+  return tweets;
+}
+
+function packTweets(utcLabel, lines, header){
+  // El saludo de Año Nuevo de una línea va junto a la hora, para ahorrar espacio.
+  const h = header.trim();
+  const inline = h.includes('#HappyNewYear') && !h.includes('\n');
+  const prefix = `${inline ? `🕛${utcLabel} ` : `🕛 ${utcLabel}\n`}${h}\n\n`;
+  const single = prefix + lines.join('\n');
   if (twLen(single) <= TWEET_MAX) return [single];
   let guess = 2;
   for (let tries = 0; tries < 5; tries++){
     const footerLen = twLen(`\n\n🧵 ${guess}/${guess}`);
-    const parts = [];
-    let current = [];
-    for (const city of cities){
-      const trial = current.concat([city]);
-      if (current.length === 0 || twLen(prefix + trial.join('\n')) + footerLen <= TWEET_MAX) current = trial;
-      else { parts.push(current); current = [city]; }
+    const fits = list => twLen(prefix + list.join('\n')) + footerLen <= TWEET_MAX;
+    // Primero en orden; si así queda un tuit de más, cada línea va al primero con lugar.
+    const inOrder = [], tight = [];
+    for (const city of lines){
+      const last = inOrder[inOrder.length - 1];
+      if (last && fits([...last, city])) last.push(city); else inOrder.push([city]);
+      const free = tight.find(p => fits([...p, city]));
+      if (free) free.push(city); else tight.push([city]);
     }
-    if (current.length) parts.push(current);
+    const parts = tight.length < inOrder.length ? tight : inOrder;
     if (String(parts.length).length <= String(guess).length){
       const n = parts.length;
       return parts.map((g, i) => prefix + g.join('\n') + `\n\n🧵 ${i+1}/${n}`);
@@ -2144,16 +2238,16 @@ const OTHER_CALENDARS = [
     emoji: '🤫', name: 'Nyepi (Año Nuevo balinés · Día del Silencio)', sub: 'Calendario Saka · 24 horas de silencio total en Bali',
     place: 'Bali (UTC+8)', city: 'Bali', tz: 'Asia/Makassar',
     instances: [
-      { utcDate: '2027-03-09T06:00:00+08:00', year: 'Saka 1949' },
+      { utcDate: '2027-03-08T06:00:00+08:00', year: 'Saka 1949' },
     ],
     greeting: (year) => `🤫 Happy Nyepi! Balinese New Year ${year} 🙏\nSelamat Hari Raya Nyepi\n🇪🇸 ¡Feliz Nyepi, Año Nuevo balinés!\n🇮🇹 Buon Nyepi, Capodanno balinese!\n\n24 hours of silence: no lights, no traffic, no noise. Even Bali's airport closes 🌙\n#Nyepi #Bali`,
     note: 'Desde las 6:00 y durante 24 horas no hay luces, ruido ni tránsito; hasta el aeropuerto de Bali cierra. La noche anterior se queman los Ogoh-ogoh.'
   },
   {
     emoji: '🌸', name: 'Nowruz (Año Nuevo persa)', sub: 'Equinoccio de marzo · calendario solar iraní',
-    place: 'Teherán (UTC+3:30, hora aproximada del equinoccio)', city: 'Teherán', tz: 'Asia/Tehran',
+    place: 'Teherán (UTC+3:30, hora del equinoccio)', city: 'Teherán', tz: 'Asia/Tehran',
     instances: [
-      { utcDate: '2027-03-20T12:00:00+03:30', year: '1406' },
+      { utcDate: '2027-03-20T23:54:00+03:30', year: '1406' },
     ],
     greeting: (year) => `🌸 Happy Nowruz! Persian New Year ${year} 🌱\nنوروز مبارک\n🇪🇸 ¡Feliz Nowruz, Año Nuevo persa!\n🇮🇹 Buon Nowruz, Capodanno persiano!\n\nSpring starts with the equinox: the Haft-sin table, jumping over fire and new beginnings 🔥🥚\n#Nowruz`,
     note: 'La hora exacta del equinoccio varía; puede caer el 20 o el 21 según el año. Se celebra en Irán, Afganistán, Asia Central, el Cáucaso y entre los kurdos.'
@@ -2204,7 +2298,7 @@ const OTHER_CALENDARS = [
     emoji: '🌙', name: 'Año Nuevo islámico (1 Muharram)', sub: 'Calendario lunar Hijri — depende del avistamiento de la luna',
     place: 'La Meca (UTC+3)', city: 'La Meca', tz: 'Asia/Riyadh',
     instances: [
-      { utcDate: '2027-06-05T00:00:00+03:00', year: '1449 AH' },
+      { utcDate: '2027-06-06T00:00:00+03:00', year: '1449 AH' },
     ],
     greeting: (year) => `🌙 Happy Islamic New Year ${year}! 🕌\nكل عام وأنتم بخير\n🇪🇸 ¡Feliz Año Nuevo islámico!\n🇮🇹 Felice Anno Nuovo islamico!\n\n1 Muharram begins the Hijri year, counted from the Prophet's migration to Medina in 622 ⭐🤲\n#HijriNewYear #IslamicNewYear`,
     note: 'Fecha aproximada: el calendario Hijri se confirma por avistamiento lunar y puede variar ±1 día.'

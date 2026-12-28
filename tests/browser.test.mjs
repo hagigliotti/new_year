@@ -191,6 +191,54 @@ await test('cada clic en "Programar en X" abre una ventana nueva', async ({ page
   assert(opens.every(o => o.target === '_blank' && /popup/.test(o.features) && /noopener/.test(o.features) && /noreferrer/.test(o.features)), 'no pide una ventana aparte y aislada');
 });
 
+await test('los tuits de Año Nuevo entran en 280 y no pasan de 50 por día en Italia', async ({ page }) => {
+  await page.goto(BASE);
+  await page.waitForSelector('.zone-meta', { state: 'attached' });
+  const r = await page.evaluate(() => {
+    const head = HEADER_DEFAULTS.newyear(2027);
+    const salidas = [], largos = [];
+    for (const z of ZONES){
+      buildTweets(formatUtcLabel(z.offset), z.cities, head).forEach((x, i) => {
+        if (twLen(x) > 280) largos.push(x);
+        salidas.push(Date.UTC(2027, 0, 1) - z.offset * 3600000 + i * 60000);
+      });
+    }
+    const dias = {};
+    for (const s of salidas){
+      const dia = new Date(s).toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' });
+      dias[dia] = (dias[dia] || 0) + 1;
+    }
+    const max = Math.max(...Object.values(dias));
+    const nombrados = ZONES.map(z => buildTweets(formatUtcLabel(z.offset), z.cities, head).join('\n')).join('\n');
+    const faltan = ['Base Marambio', 'Puerto Argentino', 'Pituffik', 'Clipperton', 'Diego Garcia', 'Guantanamo Bay', 'Wake Island', 'Mayotte', 'Montserrat', 'Jan Mayen', 'Tristan da Cunha', 'Kwajalein']
+      .filter(n => !nombrados.includes(n));
+    const espana = ZONES.find(z => z.offset === 1);
+    const todo = buildTweets(formatUtcLabel(1), espana.cities, head).join('\n');
+    return { largos: largos.length, max, madrid: todo.includes('Madrid'), faltan };
+  });
+  assert(r.largos === 0, 'hay tuits de más de 280');
+  assert(r.max <= 50, `${r.max} tuits en un día`);
+  assert(r.faltan.length === 0, `faltan: ${r.faltan.join(', ')}`);
+  assert(r.madrid, 'falta Madrid como ciudad principal de España');
+});
+
+await test('los tuits suman otras ciudades cuando entran', async ({ page }) => {
+  await page.goto(BASE);
+  await page.waitForSelector('.zone-meta', { state: 'attached' });
+  const texto = await page.evaluate(() => {
+    const z = ZONES.find(z => z.offset === 11);
+    return buildTweets(formatUtcLabel(11), z.cities, HEADER_DEFAULTS.newyear(2027)).join('\n');
+  });
+  assert(texto.includes('Sydney, Melbourne, Australia'), 'falta Melbourne');
+});
+
+await test('fechas de Nyepi, Nowruz y Año Nuevo islámico 2027', async ({ page }) => {
+  await page.goto(BASE);
+  await page.waitForSelector('.zone-meta', { state: 'attached' });
+  const fechas = await page.evaluate(() => OTHER_CALENDARS.filter(c => c.instances).map(c => c.instances[0].utcDate));
+  for (const f of ['2027-03-08T06:00:00+08:00', '2027-03-20T23:54:00+03:30', '2027-06-06T00:00:00+03:00']) assert(fechas.includes(f), `falta ${f}`);
+});
+
 await browser.close();
 server.close();
 

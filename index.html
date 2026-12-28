@@ -979,6 +979,13 @@
         <button class="sort-btn" id="tweet-toggle-btn" style="width:100%;">🐦 Tuits: desactivados</button>
       </div>
       <div class="settings-row">
+        <label for="tweet-format-select">📝 Formato de los tuits de Año Nuevo y Navidad</label>
+        <select id="tweet-format-select">
+          <option value="ciudades">Con ciudades</option>
+          <option value="paises">Solo países (menos tuits)</option>
+        </select>
+      </div>
+      <div class="settings-row">
         <label for="theme-toggle-btn">🎨 Tema</label>
         <button class="sort-btn" id="theme-toggle-btn" style="width:100%;">🌙 Tema: oscuro</button>
       </div>
@@ -1177,8 +1184,12 @@ function localLines(entries){
 // Los territorios británicos de ultramar van con la bandera del Reino Unido.
 const UK_OVERSEAS = ['🇦🇮', '🇧🇲', '🇻🇬', '🇰🇾', '🇬🇮', '🇲🇸', '🇵🇳', '🇸🇭', '🇦🇨', '🇹🇦', '🇹🇨', '🇮🇴'];
 
+function shortCountry(country){
+  return country.replace(/United States/g, 'USA').replace('République Démocratique du Congo', 'RD Congo').replace('الجمهورية العربية الصحراوية الديمقراطية', 'الصحراء الغربية').replace('Terres australes et antarctiques françaises', 'TAAF').replace(' / Suisse / Svizzera', '').replace(' / België', '').replace(/ \/ (USA|Caribisch Nederland)$/, '');
+}
+
 function lineText(g){
-  g = { ...g, country: g.country.replace(/United States/g, 'USA').replace('République Démocratique du Congo', 'RD Congo').replace('الجمهورية العربية الصحراوية الديمقراطية', 'الصحراء الغربية').replace('Terres australes et antarctiques françaises', 'TAAF').replace(' / Suisse / Svizzera', '').replace(' / België', '').replace(/ \/ (USA|Caribisch Nederland)$/, '') };
+  g = { ...g, country: shortCountry(g.country) };
   const flag = UK_OVERSEAS.includes(g.flag) ? '🇬🇧' : g.flag;
   // Vaticano y Mónaco: el nombre alcanza, así queda lugar para otras ciudades.
   if (g.shown.length === 1 && g.flag === '🇻🇦') return `${flag}${g.shown[0]}`;
@@ -1189,8 +1200,18 @@ function lineText(g){
   return `${flag}${cities}${g.country ? `, ${g.country}` : ''}`.trim();
 }
 
+// Variante "solo países": bandera y país; entre paréntesis quedan los territorios que no se pueden perder.
+const NOT_IN_COUNTRY_MODE = /Station|Barcelona|Valencia|Ceuta|Melilla/;
+function countryText(g){
+  if (g.country === 'UK' && !g.flag) return '🇬🇧UK';
+  const flag = UK_OVERSEAS.includes(g.flag) ? '🇬🇧' : g.flag;
+  const places = g.shown.filter(n => ALWAYS_NAMED.test(n) && !NOT_IN_COUNTRY_MODE.test(n));
+  return `${flag}${shortCountry(g.country) || g.shown[0]}${places.length ? ` (${places.join(', ')})` : ''}`;
+}
+
 function buildTweets(utcLabel, cities, header){
   const groups = localLines(cities);
+  if (tweetFormat === 'paises') return packTweets(utcLabel, groups.map(countryText), header, ' ');
   let tweets = packTweets(utcLabel, groups.map(lineText), header);
   // Con el espacio que sobra se suman más ciudades, una por país y por vuelta.
   const rounds = Math.max(0, ...groups.map(g => g.rest.length));
@@ -1206,17 +1227,17 @@ function buildTweets(utcLabel, cities, header){
   return tweets;
 }
 
-function packTweets(utcLabel, lines, header){
+function packTweets(utcLabel, lines, header, sep = '\n'){
   // El saludo de Año Nuevo de una línea va junto a la hora, para ahorrar espacio.
   const h = header.trim();
   const inline = h.includes('#HappyNewYear') && !h.includes('\n');
   const prefix = `${inline ? `🕛${utcLabel} ` : `🕛 ${utcLabel}\n`}${h}\n\n`;
-  const single = prefix + lines.join('\n');
+  const single = prefix + lines.join(sep);
   if (twLen(single) <= TWEET_MAX) return [single];
   let guess = 2;
   for (let tries = 0; tries < 5; tries++){
     const footerLen = twLen(`\n\n🧵 ${guess}/${guess}`);
-    const fits = list => twLen(prefix + list.join('\n')) + footerLen <= TWEET_MAX;
+    const fits = list => twLen(prefix + list.join(sep)) + footerLen <= TWEET_MAX;
     // Primero en orden; si así queda un tuit de más, cada línea va al primero con lugar.
     const inOrder = [], tight = [];
     for (const city of lines){
@@ -1235,7 +1256,7 @@ function packTweets(utcLabel, lines, header){
     const parts = ffd.length < best.length ? ffd : best;
     if (String(parts.length).length <= String(guess).length){
       const n = parts.length;
-      return parts.map((g, i) => prefix + g.join('\n') + `\n\n🧵 ${i+1}/${n}`);
+      return parts.map((g, i) => prefix + g.join(sep) + `\n\n🧵 ${i+1}/${n}`);
     }
     guess = parts.length;
   }
@@ -1467,6 +1488,8 @@ let cityIdx = 0;
 let cityTick = 0;
 let holidayCountry = 'ar';
 let showTweets = false;
+const TWEET_FORMATS = ['ciudades', 'paises'];
+let tweetFormat = 'ciudades';
 
 function loadNum(key, fallback){
   const v = parseFloat(store.get(key));
@@ -1493,6 +1516,9 @@ async function main(){
   document.getElementById('menu-holiday-country-select').value = holidayCountry;
   showTweets = store.get('cfg_showTweets') === '1';
   updateTweetToggleLabel();
+  const savedFormat = store.get('cfg_tweetFormat');
+  tweetFormat = TWEET_FORMATS.includes(savedFormat) ? savedFormat : 'ciudades';
+  document.getElementById('tweet-format-select').value = tweetFormat;
 
   const savedBaseSelect = store.get('cfg_baseSelect');
   if (savedBaseSelect === 'custom'){
@@ -1553,6 +1579,13 @@ async function main(){
     renderZones();
     renderCalendars();
     renderHolidayCountry(holidayCountry);
+  });
+
+  document.getElementById('tweet-format-select').addEventListener('change', (e) => {
+    if (!TWEET_FORMATS.includes(e.target.value)) return;
+    tweetFormat = e.target.value;
+    store.set('cfg_tweetFormat', tweetFormat);
+    renderZones();
   });
 
   document.getElementById('holiday-export-all').addEventListener('click', (e) => {

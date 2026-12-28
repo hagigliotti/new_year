@@ -249,6 +249,24 @@ await test('husos vigentes al 31/12/2026 y banderas británicas', async ({ page 
   assert(r.ultramar.includes('🇬🇧The Valley'), 'Anguilla sin bandera del Reino Unido');
 });
 
+await test('variante solo países: menos tuits, todos los países y se recuerda', async ({ page }) => {
+  await page.goto(BASE);
+  await page.waitForSelector('.zone-meta', { state: 'attached' });
+  const armar = () => page.evaluate(() => ZONES.flatMap(z => buildTweets(formatUtcLabel(z.offset), z.cities, HEADER_DEFAULTS.newyear(2027))));
+  const conCiudades = await armar();
+  await page.evaluate(() => { const s = document.getElementById('tweet-format-select'); s.value = 'paises'; s.dispatchEvent(new Event('change')); });
+  const paises = await armar();
+  assert(paises.length < conCiudades.length, `${paises.length} tuits, no son menos que ${conCiudades.length}`);
+  const largos = await page.evaluate(t => t.filter(x => twLen(x) > 280).length, paises);
+  assert(largos === 0, 'hay tuits de más de 280');
+  const txt = paises.join('\n');
+  const faltan = ['España', 'Italia', 'Argentina', 'Puerto Argentino', '中国', 'България', 'UK', 'Kiribati'].filter(n => !txt.includes(n));
+  assert(faltan.length === 0, `faltan: ${faltan.join(', ')}`);
+  await page.reload();
+  await page.waitForSelector('.zone-meta', { state: 'attached' });
+  assert(await page.evaluate(() => tweetFormat) === 'paises', 'no recordó el formato');
+});
+
 await test('todas las capitales salen en los tuits', async ({ page }) => {
   await page.goto(BASE);
   await page.waitForSelector('.zone-meta', { state: 'attached' });

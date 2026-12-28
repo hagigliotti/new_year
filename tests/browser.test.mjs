@@ -260,6 +260,8 @@ await test('variante solo países: menos tuits, todos los países y se recuerda'
   const largos = await page.evaluate(t => t.filter(x => twLen(x) > 280).length, paises);
   assert(largos === 0, 'hay tuits de más de 280');
   const txt = paises.join('\n');
+  const juntos = txt.split('\n').filter(l => (l.match(/\p{Regional_Indicator}{2}/gu) || []).length > 1);
+  assert(juntos.length === 0, `dos países en un renglón: ${juntos[0]}`);
   const faltan = ['España', 'Italia', 'Argentina', 'Puerto Argentino', '中国', 'България', 'UK', 'Kiribati'].filter(n => !txt.includes(n));
   assert(faltan.length === 0, `faltan: ${faltan.join(', ')}`);
   await page.reload();

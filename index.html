@@ -1211,7 +1211,7 @@ function countryText(g){
 
 function buildTweets(utcLabel, cities, header){
   const groups = localLines(cities);
-  if (tweetFormat === 'paises') return packTweets(utcLabel, groups.map(countryText), header, ' ');
+  if (tweetFormat === 'paises') return packTweets(utcLabel, groups.map(countryText), header);
   let tweets = packTweets(utcLabel, groups.map(lineText), header);
   // Con el espacio que sobra se suman más ciudades, una por país y por vuelta.
   const rounds = Math.max(0, ...groups.map(g => g.rest.length));
@@ -1227,17 +1227,17 @@ function buildTweets(utcLabel, cities, header){
   return tweets;
 }
 
-function packTweets(utcLabel, lines, header, sep = '\n'){
+function packTweets(utcLabel, lines, header){
   // El saludo de Año Nuevo de una línea va junto a la hora, para ahorrar espacio.
   const h = header.trim();
   const inline = h.includes('#HappyNewYear') && !h.includes('\n');
   const prefix = `${inline ? `🕛${utcLabel} ` : `🕛 ${utcLabel}\n`}${h}\n\n`;
-  const single = prefix + lines.join(sep);
+  const single = prefix + lines.join('\n');
   if (twLen(single) <= TWEET_MAX) return [single];
   let guess = 2;
   for (let tries = 0; tries < 5; tries++){
     const footerLen = twLen(`\n\n🧵 ${guess}/${guess}`);
-    const fits = list => twLen(prefix + list.join(sep)) + footerLen <= TWEET_MAX;
+    const fits = list => twLen(prefix + list.join('\n')) + footerLen <= TWEET_MAX;
     // Primero en orden; si así queda un tuit de más, cada línea va al primero con lugar.
     const inOrder = [], tight = [];
     for (const city of lines){
@@ -1256,7 +1256,7 @@ function packTweets(utcLabel, lines, header, sep = '\n'){
     const parts = ffd.length < best.length ? ffd : best;
     if (String(parts.length).length <= String(guess).length){
       const n = parts.length;
-      return parts.map((g, i) => prefix + g.join(sep) + `\n\n🧵 ${i+1}/${n}`);
+      return parts.map((g, i) => prefix + g.join('\n') + `\n\n🧵 ${i+1}/${n}`);
     }
     guess = parts.length;
   }

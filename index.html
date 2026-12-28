@@ -1235,7 +1235,7 @@ function countryLines(groups){
     const all = [...g.shown, ...g.rest].map(n => n.split(', ').pop());
     let places = all.filter(n => (ALWAYS_NAMED.test(n) || ISLANDS_ALSO.test(n)) && !NOT_IN_COUNTRY_MODE.test(n));
     if (part) places = [part, ...places];
-    else if (multi.has(name)){
+    else if (multi.has(name) || name === '中国'){ // China se aclara siempre
       // Los territorios van todos; las ciudades, hasta completar unas pocas.
       for (const n of all){
         if (places.length >= MAX_PLACES) break;

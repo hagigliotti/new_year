@@ -160,7 +160,8 @@
       "🇹🇯 Душанбе (Dushanbe) - Тоҷикистон (Tajikistan)",
       "🇰🇿 Астана / Алматы (Astana / Almaty) - Қазақстан (Kazakhstan)",
       "🇵🇰 اسلام آباد / لاہور (Islamabad) / کراچی (Karachi / Lahore) - پاکستان (Pakistan)",
-      "🇲🇻 މާލެ (Malé) - ދިވެހިރާއްޖެ (Maldives)"
+      "🇲🇻 މާލެ (Malé) - ދިވެހިރާއްޖެ (Maldives)",
+      "🇭🇲 Heard Island and McDonald Islands - Australia (Australia)"
     ]
   },
   {
@@ -301,7 +302,8 @@
       "🇩🇿 الجزائر / وهران (Algiers / Oran) - الجزائر (Algeria)",
       "🇹🇳 تونس (Tunis) - تونس (Tunisia)",
       "🇳🇴 Jan Mayen - Norge (Norway)",
-      "🇳🇴 Svalbard - Norge (Norway)"
+      "🇳🇴 Svalbard - Norge (Norway)",
+      "🇧🇻 Bouvetøya (Bouvet Island) - Norge (Norway)"
     ]
   },
   {
@@ -482,14 +484,18 @@
     "cities": [
       "🇺🇸 Honolulu - Hawaii / United States (Hawaii / USA)",
       "🇨🇰 Avarua - Kūki 'Āirani (Cook Islands)",
-      "🇵🇫 Papeete (Tahití) - Polynésie française (French Polynesia)"
+      "🇵🇫 Papeete (Tahití) - Polynésie française (French Polynesia)",
+      "🇺🇲 Johnston Atoll - United States (USA)"
     ]
   },
   {
     "offset": -11.0,
     "cities": [
       "🇦🇸 Pago Pago - Amerika Sāmoa (American Samoa)",
-      "🇳🇺 Alofi - Niue"
+      "🇳🇺 Alofi - Niue",
+      "🇺🇲 Midway Atoll - United States (USA)",
+      "🇺🇲 Jarvis Island - United States (USA)",
+      "🇺🇲 Palmyra Atoll - United States (USA)"
     ]
   },
   {

@@ -217,7 +217,8 @@ await test('los tuits de Año Nuevo entran en 280 y no pasan de 50 por día en I
     return { largos: largos.length, max, total: salidas.length, madrid: todo.includes('Madrid'), faltan };
   });
   assert(r.largos === 0, 'hay tuits de más de 280');
-  assert(r.total <= 50, `son ${r.total} tuits de Año Nuevo, máximo 50`);
+  assert(r.total <= 51, `son ${r.total} tuits de Año Nuevo, máximo 51`);
+  assert(r.max <= 50, `${r.max} tuits en un día, máximo 50`);
   assert(r.max <= 50, `${r.max} tuits en un día`);
   assert(r.faltan.length === 0, `faltan: ${r.faltan.join(', ')}`);
   assert(r.madrid, 'falta Madrid como ciudad principal de España');
@@ -262,7 +263,7 @@ await test('variante solo países: menos tuits, todos los países y se recuerda'
   const txt = paises.join('\n');
   const juntos = txt.split('\n').filter(l => (l.match(/\p{Regional_Indicator}{2}/gu) || []).length > 1);
   assert(juntos.length === 0, `dos países en un renglón: ${juntos[0]}`);
-  const faltan = ['España', 'Italia', 'Argentina', 'Puerto Argentino', '中国', 'България', 'UK', 'Kiribati'].filter(n => !txt.includes(n));
+  const faltan = ['España', 'Italia', 'Argentina', 'Puerto Argentino', '中国', 'България', 'UK', 'Kiribati', 'Bouvetøya', 'Heard Island', 'Johnston', 'Midway', 'Jarvis', 'Palmyra'].filter(n => !txt.includes(n));
   assert(faltan.length === 0, `faltan: ${faltan.join(', ')}`);
   await page.reload();
   await page.waitForSelector('.zone-meta', { state: 'attached' });

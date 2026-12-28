@@ -254,7 +254,7 @@ await test('todas las capitales salen en los tuits', async ({ page }) => {
   await page.waitForSelector('.zone-meta', { state: 'attached' });
   const faltan = await page.evaluate(() => {
     const txt = ZONES.map(z => buildTweets(formatUtcLabel(z.offset), z.cities, HEADER_DEFAULTS.newyear(2027)).join('\n')).join('\n');
-    return ['London', 'Edinburgh', 'Caerdydd', 'Belfast', 'Washington D.C.', 'Ottawa', 'Canberra', 'Pretoria', 'Bloemfontein', 'Yamoussoukro', 'Ciudad de la Paz', 'Santa Cruz de Tenerife', 'La Paz', 'София'].filter(c => !txt.includes(c));
+    return ['London', 'Edinburgh', 'Caerdydd', 'Belfast', 'Washington D.C.', 'Ottawa', 'Canberra', 'Pretoria', 'Bloemfontein', 'Yamoussoukro', 'Ciudad de la Paz', 'Santa Cruz de Tenerife', 'La Paz', 'Barcelona (Catalunya)', 'София'].filter(c => !txt.includes(c));
   });
   assert(faltan.length === 0, `faltan: ${faltan.join(', ')}`);
 });

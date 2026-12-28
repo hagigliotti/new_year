@@ -1100,7 +1100,7 @@ const TWEET_MAX = 280;
 // Para no pasar el tope diario de X, cada país va en una línea con su capital o
 // ciudad principal. Las islas, territorios de ultramar y bases se nombran
 // siempre. Las demás ciudades se suman solo si entran sin agregar tuits.
-const ALWAYS_NAMED = /Station|Base Marambio|Pituffik|Clipperton|Georgias|Sandwich|Diego Garcia|Guantanamo Bay|Wake Island|Mayotte|Montserrat|Saint-Barthélemy|Saint-Martin|Jan Mayen|Ascension|Tristan da Cunha|Kwajalein|Puerto Argentino|Île Amsterdam|Îles Crozet|Ceuta|Melilla/;
+const ALWAYS_NAMED = /Station|Base Marambio|Pituffik|Clipperton|Georgias|Sandwich|Diego Garcia|Guantanamo Bay|Wake Island|Mayotte|Montserrat|Saint-Barthélemy|Saint-Martin|Jan Mayen|Ascension|Tristan da Cunha|Kwajalein|Puerto Argentino|Île Amsterdam|Îles Crozet|Ceuta|Melilla|Barcelona/;
 const UK_NATIONS = ['England', 'Scotland', 'Wales', 'Northern Ireland'];
 // Las bases antárticas comparten línea.
 const ANTARCTIC = /^Ant(arctica|ártida)/;
@@ -1180,9 +1180,12 @@ const UK_OVERSEAS = ['🇦🇮', '🇧🇲', '🇻🇬', '🇰🇾', '🇬🇮',
 function lineText(g){
   g = { ...g, country: g.country.replace(/United States/g, 'USA').replace('République Démocratique du Congo', 'RD Congo').replace('الجمهورية العربية الصحراوية الديمقراطية', 'الصحراء الغربية').replace('Terres australes et antarctiques françaises', 'TAAF').replace(' / Suisse / Svizzera', '').replace(' / België', '').replace(/ \/ (USA|Caribisch Nederland)$/, '') };
   const flag = UK_OVERSEAS.includes(g.flag) ? '🇬🇧' : g.flag;
+  // Vaticano y Mónaco: el nombre alcanza, así queda lugar para otras ciudades.
+  if (g.shown.length === 1 && g.flag === '🇻🇦') return `${flag}${g.shown[0]}`;
+  if (g.shown.length === 1 && g.flag === '🇲🇨') return `${flag}Monaco`;
   // "Singapore, Singapore" se escribe una sola vez.
   if (g.shown.length === 1 && g.country.startsWith(g.shown[0])) return `${flag}${g.country}`;
-  const cities = g.shown.join(', ').replace('Islas Georgias del Sur, Islas Sandwich del Sur', 'Georgias y Sandwich del Sur');
+  const cities = g.shown.join(', ').replace('Islas Georgias del Sur, Islas Sandwich del Sur', 'Georgias y Sandwich del Sur').replace('Barcelona', 'Barcelona (Catalunya)');
   return `${flag}${cities}${g.country ? `, ${g.country}` : ''}`.trim();
 }
 

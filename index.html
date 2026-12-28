@@ -1107,7 +1107,7 @@ const TWEET_MAX = 280;
 // Para no pasar el tope diario de X, cada país va en una línea con su capital o
 // ciudad principal. Las islas, territorios de ultramar y bases se nombran
 // siempre. Las demás ciudades se suman solo si entran sin agregar tuits.
-const ALWAYS_NAMED = /Station|Base Marambio|Pituffik|Clipperton|Georgias|Sandwich|Diego Garcia|Guantanamo Bay|Wake Island|Mayotte|Montserrat|Saint-Barthélemy|Saint-Martin|Jan Mayen|Ascension|Tristan da Cunha|Kwajalein|Puerto Argentino|Île Amsterdam|Îles Crozet|Ceuta|Melilla|Bouvet|Heard|Johnston|Midway|Jarvis|Palmyra|Barcelona|Valencia/;
+const ALWAYS_NAMED = /Station|Base Marambio|Pituffik|Clipperton|Georgias|Sandwich|Diego Garcia|Guantanamo Bay|Wake Island|Mayotte|Montserrat|Saint-Barthélemy|Saint-Martin|Jan Mayen|Ascension|Tristan da Cunha|Kwajalein|Puerto Argentino|Île Amsterdam|Îles Crozet|Ceuta|Melilla|Bouvet|Lord Howe|Heard|Johnston|Midway|Jarvis|Palmyra|Barcelona|Valencia/;
 const UK_NATIONS = ['England', 'Scotland', 'Wales', 'Northern Ireland'];
 // Las bases antárticas comparten línea.
 const ANTARCTIC = /^Ant(arctica|ártida)/;
@@ -1238,7 +1238,7 @@ function countryLines(groups){
     else if (multi.has(name) || name === '中国'){ // China se aclara siempre
       // Los territorios van todos; las ciudades, hasta completar unas pocas.
       for (const n of all){
-        if (places.length >= MAX_PLACES) break;
+        if (places.length >= MAX_PLACES && name !== 'Australia') break; // Australia va completa
         if (!places.includes(n)) places.push(n);
       }
     }

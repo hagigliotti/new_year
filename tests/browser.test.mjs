@@ -265,7 +265,7 @@ await test('variante solo países: menos tuits, todos los países y se recuerda'
   assert(juntos.length === 0, `dos países en un renglón: ${juntos[0]}`);
   const faltan = ['España', 'Italia', 'Argentina', 'Puerto Argentino', '中国', 'България', 'UK', 'Kiribati', 'Bouvetøya', 'Heard Island', 'Johnston', 'Midway', 'Jarvis', 'Palmyra'].filter(n => !txt.includes(n));
   assert(faltan.length === 0, `faltan: ${faltan.join(', ')}`);
-  const partes = ['Portugal (Açores)', 'USA (Alaska)', 'USA (Hawaii)', 'Canada (Halifax)', 'Россия (Омск)', 'Kiribati (Kiritimati)', 'Norge (Jan Mayen, Svalbard)', '中国 (北京', 'USA (Guantanamo Bay', 'Isla de Pascua'];
+  const partes = ['Portugal (Açores)', 'USA (Alaska)', 'USA (Hawaii)', 'Canada (Halifax)', 'Россия (Омск)', 'Kiribati (Kiritimati)', 'Norge (Jan Mayen, Svalbard)', '中国 (北京', 'Hobart', 'Brisbane', 'Darwin', 'Lord Howe', 'USA (Guantanamo Bay', 'Isla de Pascua'];
   const sinNombre = partes.filter(n => !txt.includes(n));
   assert(sinNombre.length === 0, `falta identificar: ${sinNombre.join(' | ')}`);
   assert(paises.length <= 50, `${paises.length} tuits en solo países`);

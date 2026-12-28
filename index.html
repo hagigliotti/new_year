@@ -1178,6 +1178,7 @@ function localLines(entries){
 const UK_OVERSEAS = ['🇦🇮', '🇧🇲', '🇻🇬', '🇰🇾', '🇬🇮', '🇲🇸', '🇵🇳', '🇸🇭', '🇦🇨', '🇹🇦', '🇹🇨', '🇮🇴'];
 
 function lineText(g){
+  g = { ...g, country: g.country.replace(/United States/g, 'USA') };
   const flag = UK_OVERSEAS.includes(g.flag) ? '🇬🇧' : g.flag;
   // "Singapore, Singapore" se escribe una sola vez.
   if (g.shown.length === 1 && g.country.startsWith(g.shown[0])) return `${flag}${g.country}`;
